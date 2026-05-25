@@ -10,7 +10,7 @@ import re
 import time
 from datetime import datetime
 from functools import wraps
-from urllib.parse import urlencode
+from urllib.parse import urlencode, quote
 from typing import Optional, Dict, Any
 import logging
 from logging.handlers import RotatingFileHandler
@@ -1214,7 +1214,7 @@ async def scrape_xianyu(task_config: dict, debug_limit: int = 0):
 
         try:
             # 构建搜索URL
-            search_url = f"https://www.goofish.com/search?q={keyword}"
+            search_url = f"https://www.goofish.com/search?q={quote(keyword)}"
             if personal_only:
                 search_url += "&st=1"
             if min_price:
