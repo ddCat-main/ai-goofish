@@ -10,7 +10,7 @@ import re
 import time
 from datetime import datetime
 from functools import wraps
-from urllib.parse import urlencode
+from urllib.parse import urlencode, quote
 from typing import Optional, Dict, Any
 import logging
 from logging.handlers import RotatingFileHandler
@@ -1192,8 +1192,8 @@ async def scrape_xianyu(task_config: dict, debug_limit: int = 0):
     await log_to_database(task_id, 'INFO', f"从数据库加载了 {len(processed_links)} 个已处理过的商品")
 
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
-        
+        browser = await p.chromium.launch(channel="msedge", headless=True)
+
         # 获取初始代理地址
         proxy_address = await get_proxy_with_fallback()
         if proxy_address:
@@ -1214,7 +1214,7 @@ async def scrape_xianyu(task_config: dict, debug_limit: int = 0):
 
         try:
             # 构建搜索URL
-            search_url = f"https://www.goofish.com/search?q={keyword}"
+            search_url = f"https://www.goofish.com/search?q={quote(keyword)}"
             if personal_only:
                 search_url += "&st=1"
             if min_price:

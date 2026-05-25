@@ -160,18 +160,17 @@ class XianyuDatabase:
         
         async with aiosqlite.connect(self.db_path) as db:
             await db.execute("""
-                INSERT OR REPLACE INTO products 
-                (product_id, title, price, seller_name, seller_credit, product_url, 
-                 image_paths, product_data, task_id, discovered_at, detail_fetch_status)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT OR REPLACE INTO products
+                (product_id, title, price, seller_nick, link, location,
+                 product_data, task_id, created_at, detail_fetch_status)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 product_id,
                 item_info.get('商品标题'),
                 item_info.get('当前售价'),
                 seller_info.get('卖家昵称') or item_info.get('卖家昵称'),
-                seller_info.get('卖家信用等级'),
                 item_info.get('商品链接'),
-                json.dumps(product_data.get('图片路径', [])),
+                seller_info.get('所在地') or item_info.get('所在地'),
                 json.dumps(product_data, ensure_ascii=False),
                 task_id,
                 datetime.now().isoformat(),
