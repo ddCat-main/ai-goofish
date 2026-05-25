@@ -64,21 +64,23 @@ class PromptUpdate(BaseModel):
 
 app = FastAPI(title="闲鱼智能监控机器人")
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # --- Globals for process management ---
 scraper_process = None
 
 # Mount static files
-app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 
 # Setup templates
-templates = Jinja2Templates(directory="templates")
+templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root(request: Request):
     """
     提供 Web UI 的主页面。
     """
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 @app.get("/health")
 async def health_check():
@@ -1416,7 +1418,7 @@ async def test_cookie(cookie_id: int):
             cookie_value = json.loads(cookie_data['cookie_value'])
 
             async with async_playwright() as p:
-                browser = await p.chromium.launch(headless=True)
+                browser = await p.chromium.launch(channel="msedge", headless=True)
                 context = await browser.new_context(
                     storage_state=cookie_value,
                     user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"

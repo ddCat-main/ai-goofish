@@ -7,7 +7,7 @@ STATE_FILE = "xianyu_state.json"
 async def main():
     async with async_playwright() as p:
         # 启动一个非无头浏览器，这样你才能看到界面并操作
-        browser = await p.chromium.launch(headless=False)
+        browser = await p.chromium.launch(channel="msedge", headless=False)
         context = await browser.new_context()
         page = await context.new_page()
 
